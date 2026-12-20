@@ -739,6 +739,11 @@
   "hash": "bb45d535dd32c0c4",
   "seq": 1
  },
+ "warnemuende/abfall-erinnerung.ics:20270121-schwarz@abfallkalender-warnemuende": {
+  "geaendert": "20261220T101504Z",
+  "hash": "2f619d72f3e2a89a",
+  "seq": 1
+ },
  "warnemuende/abfall.ics:20260102-schwarz@abfallkalender-warnemuende": {
   "geaendert": "20261110T162827Z",
   "hash": "2b8e3908e05f0eb6",
@@ -1477,6 +1482,11 @@
  "warnemuende/abfall.ics:20270114-schwarz@abfallkalender-warnemuende": {
   "geaendert": "20261213T191557Z",
   "hash": "dde64b96208163c4",
+  "seq": 1
+ },
+ "warnemuende/abfall.ics:20270121-schwarz@abfallkalender-warnemuende": {
+  "geaendert": "20261220T101504Z",
+  "hash": "6386cada1170cf4e",
   "seq": 1
  }
 }
