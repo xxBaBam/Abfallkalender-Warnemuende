@@ -3,6 +3,7 @@ VERSION:2.0
 PRODID:-//abfallkalender-warnemuende//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+NAME:Abfall Warnemünde
 X-WR-CALNAME:Abfall Warnemünde
 X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
