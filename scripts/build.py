@@ -258,6 +258,7 @@ def render(cal: dict, events: Events, reminder: str | None) -> str:
         f"PRODID:-//abfallkalender-{cal['id']}//DE",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
+        f"NAME:{esc(cal['kalendername'])}",
         f"X-WR-CALNAME:{esc(cal['kalendername'])}",
         "X-WR-TIMEZONE:Europe/Berlin",
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
@@ -332,10 +333,11 @@ Ein altes Abo entfernen: Kalender-App → „Kalender“ → ⓘ beim Abfallkale
 </div>
 
 <h2>Android / Google Kalender</h2>
-<a class="btn g" id="google" href="https://calendar.google.com/">In Google Kalender abonnieren</a>
+<a class="btn g" id="google" href="https://calendar.google.com/" target="_blank" rel="noopener">In Google Kalender abonnieren</a>
 <ol>
-  <li>Knopf antippen. Google Kalender öffnet sich im Browser (Chrome).</li>
+  <li>Knopf antippen. Google Kalender öffnet sich im Browser.</li>
   <li>Mit dem Google-Konto anmelden, das auch dein Handy nutzt, und bei „Kalender hinzufügen?“ auf <strong>Hinzufügen</strong> tippen.</li>
+  <li>Kommt auf dem Handy keine Frage zum Hinzufügen? Dann diese Seite einmal am Computer öffnen und dort auf den Knopf klicken – das ist nur einmal nötig.</li>
   <li>Nach ein paar Minuten (manchmal Stunden) erscheint der Kalender „{kalendername}“ in der Kalender-App. Falls nicht: Kalender-App → Menü ☰ → Einstellungen → „{kalendername}“ → <strong>Synchronisieren</strong> einschalten.</li>
   <li>Erinnerung (optional): Google übernimmt keine Erinnerungen aus Abos. Am Computer unter calendar.google.com → Einstellungen → „{kalendername}“ → Benachrichtigungen für ganztägige Termine, z. B. „1 Tag vorher um {uhr}“.</li>
 </ol>
@@ -356,14 +358,10 @@ Ein altes Abo entfernen: Kalender-App → „Kalender“ → ⓘ beim Abfallkale
   document.querySelectorAll(".alarm-url").forEach(function (e) {{ e.textContent = alarm; }});
   document.getElementById("ios-alarm").href = webcal(alarm);
   document.getElementById("ios-plain").href = webcal(plain);
-  // Android: Link ausdruecklich im Chrome-Browser oeffnen. Sonst faengt die Google-Kalender-App ihn ab,
-  // und die App kann Kalender nicht per Adresse abonnieren (nach dem Zustimmen passiert dort nichts).
-  var gweb = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal(plain));
-  if (/Android/i.test(navigator.userAgent)) {{
-    gweb = "intent://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal(plain)) +
-      "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(gweb) + ";end";
-  }}
-  document.getElementById("google").href = gweb;
+  // Wie beim Klaashahns-Abo: Google-Adresse /calendar/u/0/r (die Android-App faengt sie nicht ab, der Browser oeffnet),
+  // cid nur als webcal (https lehnt Google hier ab) und mit eigenem Zusatz, weil Google je Adresse zwischenspeichert.
+  document.getElementById("google").href =
+    "https://calendar.google.com/calendar/u/0/r?cid=" + encodeURIComponent(webcal(plain) + "?google=1");
 </script>
 </body>
 </html>
