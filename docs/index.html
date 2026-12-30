@@ -43,8 +43,8 @@ Ein altes Abo entfernen: Kalender-App → „Kalender“ → ⓘ beim Abfallkale
 <h2>Android / Google Kalender</h2>
 <a class="btn g" id="google" href="https://calendar.google.com/">In Google Kalender abonnieren</a>
 <ol>
-  <li>Knopf antippen, mit dem Google-Konto anmelden und bei „Kalender hinzufügen?“ auf <strong>Hinzufügen</strong> tippen.</li>
-  <li>Öffnet sich nur die Kalender-App ohne Nachfrage: Knopf lange drücken → „In neuem Tab öffnen“ (Chrome), dort im Menü ⋮ <strong>„Desktopwebsite“</strong> anhaken und nochmal versuchen. Am Computer klappt es immer.</li>
+  <li>Knopf antippen. Google Kalender öffnet sich im Browser (Chrome).</li>
+  <li>Mit dem Google-Konto anmelden, das auch dein Handy nutzt, und bei „Kalender hinzufügen?“ auf <strong>Hinzufügen</strong> tippen.</li>
   <li>Nach ein paar Minuten (manchmal Stunden) erscheint der Kalender „Abfall Warnemünde“ in der Kalender-App. Falls nicht: Kalender-App → Menü ☰ → Einstellungen → „Abfall Warnemünde“ → <strong>Synchronisieren</strong> einschalten.</li>
   <li>Erinnerung (optional): Google übernimmt keine Erinnerungen aus Abos. Am Computer unter calendar.google.com → Einstellungen → „Abfall Warnemünde“ → Benachrichtigungen für ganztägige Termine, z. B. „1 Tag vorher um 18:00“.</li>
 </ol>
@@ -65,8 +65,14 @@ Ein altes Abo entfernen: Kalender-App → „Kalender“ → ⓘ beim Abfallkale
   document.querySelectorAll(".alarm-url").forEach(function (e) { e.textContent = alarm; });
   document.getElementById("ios-alarm").href = webcal(alarm);
   document.getElementById("ios-plain").href = webcal(plain);
-  document.getElementById("google").href =
-    "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal(plain));
+  // Android: Link ausdruecklich im Chrome-Browser oeffnen. Sonst faengt die Google-Kalender-App ihn ab,
+  // und die App kann Kalender nicht per Adresse abonnieren (nach dem Zustimmen passiert dort nichts).
+  var gweb = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal(plain));
+  if (/Android/i.test(navigator.userAgent)) {
+    gweb = "intent://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal(plain)) +
+      "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(gweb) + ";end";
+  }
+  document.getElementById("google").href = gweb;
 </script>
 </body>
 </html>
